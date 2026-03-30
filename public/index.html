@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aquafarm Pro Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-water"></i></div>
+            <span>Aquafarm</span>
+        </div>
+
+        <div class="nav-menu">
+            <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="login.html" class="nav-item logout" onclick="return confirm('Apakah Anda yakin ingin keluar?');">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+
+        <div
+            style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 20px; border-top: 1px solid #E2E8F0;">
+            <div style="width: 36px; height: 36px; background: #CBD5E1; border-radius: 50%;"></div>
+            <div style="font-size: 0.85rem;">
+                <div style="font-weight: 600;">Admin Kolam</div>
+                <div style="color: var(--secondary);">Pro Plan</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+
+        <header class="top-header">
+            <div class="page-title">
+                <div class="brand brand-mobile" style="font-size: 1rem; margin-bottom: 0;">
+                    <div class="brand-icon" style="width:28px; height:28px; font-size:0.9rem;"><i
+                            class="fa-solid fa-water"></i></div>
+                    Aquafarm
+                </div>
+                <h2 class="desktop-only-title" style="margin-top: 4px;">Dashboard Utama</h2>
+                <p>Status terkini: <span style="color: var(--success); font-weight: 600;">Online (Live Data)</span></p>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-desktop-feed">
+                    <i class="fa-solid fa-bowl-food"></i> Beri Pakan Manual
+                </button>
+                <div class="profile-btn"><i class="fa-regular fa-bell"></i></div>
+
+                <div class="profile-btn menu-toggle" id="mobileMenuBtn"
+                    style="background: transparent; border: 1px solid #E2E8F0;">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-container">
+
+            <div class="dashboard-grid">
+
+                <div class="hero-card temp-optimal" id="cardSuhu">
+                    <div>
+                        <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 8px;">Suhu Air Rata-rata</div>
+
+                        <div class="temp-wrapper">
+                            <div class="temp-val" id="displaySuhu">26.5</div>
+                            <div class="temp-unit">°C</div>
+                        </div>
+
+                        <div
+                            style="margin-top: 15px; font-size: 0.9rem; display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px; width: fit-content;">
+                            <i class="fa-solid fa-circle-check" id="statusIcon"></i>
+                            <span id="statusText" style="font-weight: 500;">Kondisi Ideal</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-temperature-half hero-bg-icon"></i>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div style="font-size: 0.85rem; color: var(--secondary);">Auto Feeder</div>
+                            <div id="feederStatusText"
+                                style="font-weight: 700; font-size: 1.25rem; margin-top: 4px; transition: 0.3s; color: var(--secondary);">
+                                Non-Aktif
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+                            <div class="stat-icon icon-purple"><i class="fa-solid fa-robot"></i></div>
+                            <label class="switch">
+                                <input type="checkbox" id="feederToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Turbidity Card -->
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div style="font-size: 0.85rem; color: var(--secondary);">Kekeruhan Air</div>
+                            <div style="display: flex; align-items: baseline; gap: 5px; margin-top: 4px;">
+                                <span id="turbidityPercent" style="font-weight: 700; font-size: 1.5rem;">--</span>
+                                <span style="font-size: 0.9rem; color: var(--secondary);">%</span>
+                            </div>
+                            <div id="turbidityStatus" style="font-size: 0.8rem; font-weight: 600; margin-top: 4px;">
+                                Memuat...</div>
+                        </div>
+                        <div class="stat-icon icon-blue"><i class="fa-solid fa-droplet"></i></div>
+                    </div>
+
+                    <!-- Kuras / Drain Card -->
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div style="font-size: 0.85rem; color: var(--secondary);">Kuras Kolam</div>
+                            <div id="solenoidStatus"
+                                style="font-weight: 700; font-size: 1.1rem; margin-top: 4px; transition: 0.3s;">--</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+                            <div class="stat-icon icon-orange"><i class="fa-solid fa-water"></i></div>
+                            <div style="display: flex; gap: 5px;">
+                                <button id="btnSolenoidOn" class="btn-kuras btn-on" title="Nyalakan Pompa">
+                                    <i class="fa-solid fa-power-off"></i>
+                                </button>
+                                <button id="btnSolenoidOff" class="btn-kuras btn-off" title="Matikan Pompa">
+                                    <i class="fa-solid fa-power-off"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="schedule-section">
+                    <div class="section-header">
+                        <h3 style="font-size: 1rem;">Jadwal Pakan Hari Ini</h3>
+                        <!-- ScriptJS-compatible ID -->
+                        <button id="addScheduleBtn" class="btn-add-sm">
+                            <i class="fa-solid fa-plus"></i> Tambah
+                        </button>
+                    </div>
+
+                    <!-- Hidden time input used by modal -->
+                    <!-- We'll use modal's input instead -->
+
+
+                    <!-- ScriptJS-compatible ID -->
+                    <ul class="schedule-list" id="scheduleList" style="list-style:none; padding-left:0;">
+                        <!-- Schedule items will be injected here by script.js -->
+
+            </div>
+            </section>
+
+        </div>
+
+        <div class="chart-section">
+            <div class="section-header">
+                <h3 style="font-size: 1rem;">Grafik Suhu Realtime</h3>
+                <select
+                    style="border: 1px solid #E2E8F0; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; outline: none; background: white;">
+                    <option>10 Menit Terakhir</option>
+                    <option>1 Jam Terakhir</option>
+                </select>
+            </div>
+            <div class="chart-container">
+                <canvas id="realtimeChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <div class="modal-overlay" id="addScheduleModal">
+        <div class="modal-box">
+            <h3 style="margin-bottom: 20px; font-size: 1.1rem;">Tambah Jadwal Baru</h3>
+            <label class="form-label">Nama Jadwal</label>
+            <input type="text" id="inputName" class="form-input" placeholder="Contoh: Pakan Tambahan">
+            <label class="form-label">Waktu (Jam)</label>
+            <input type="time" id="inputTime" class="form-input">
+            <div class="modal-actions">
+                <button class="btn-cancel" id="btnCancelModal">Batal</button>
+                <button class="btn-save" id="btnSaveSchedule">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="fab-mobile">
+        <i class="fa-solid fa-bowl-food"></i> Beri Pakan Sekarang
+    </button>
+
+    <!-- External Script for API calls -->
+    <script src="script.js"></script>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                sidebar.classList.add('active');
+                sidebarOverlay.classList.add('active');
+            });
+        }
+
+        if (sidebarOverlay) {
+            sidebarOverlay.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            });
+        }
+    </script>
+
+</body>
+
+</html>
